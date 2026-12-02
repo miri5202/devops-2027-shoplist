@@ -1,0 +1,10 @@
+apiVersion: v1
+data:
+  init.sql: "CREATE TABLE IF NOT EXISTS products (\r\n    id        SERIAL PRIMARY
+    KEY,\r\n    name      VARCHAR(100) NOT NULL,\r\n    price     NUMERIC(10, 2) NOT
+    NULL,\r\n    quantity  INTEGER NOT NULL DEFAULT 1,\r\n    category  VARCHAR(30)
+    NOT NULL DEFAULT 'Other',\r\n    bought    BOOLEAN NOT NULL DEFAULT FALSE\r\n);\r\n"
+kind: ConfigMap
+metadata:
+  name: postgres-init
+  namespace: {{ .Release.Namespace }}
