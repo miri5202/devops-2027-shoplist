@@ -17,6 +17,8 @@ spec:
         - name: stats
           image: "{{ .Values.stats.image.repository }}:{{ .Values.stats.image.tag }}"
           imagePullPolicy: {{ .Values.imagePullPolicy }}         
+          resources:
+            {{- toYaml .Values.stats.resources | nindent 12 }}
           ports:
             - containerPort: 3000
           env:

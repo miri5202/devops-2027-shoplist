@@ -16,6 +16,13 @@ spec:
       containers:
         - name: postgres
           image: postgres:15-alpine
+          containers:
+          - name: postgres
+            image: postgres:15-alpine
+            resources:
+              {{- toYaml .Values.postgres.resources | nindent 12 }}
+          ports:
+            - containerPort: 5432
           ports:
             - containerPort: 5432
           envFrom:

@@ -14,7 +14,10 @@ spec:
         app: frontend
     spec:
       containers:
+        - name: frontend
           image: "{{ .Values.frontend.image.repository }}:{{ .Values.frontend.image.tag }}"
-          imagePullPolicy: {{ .Values.imagePullPolicy }}         
+          imagePullPolicy: {{ .Values.imagePullPolicy }}
+          resources:
+            {{- toYaml .Values.frontend.resources | nindent 12 }}
           ports:
             - containerPort: 80

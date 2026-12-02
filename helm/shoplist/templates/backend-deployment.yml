@@ -16,7 +16,9 @@ spec:
       containers:
         - name: backend
           image: "{{ .Values.backend.image.repository }}:{{ .Values.backend.image.tag }}"
-          imagePullPolicy: {{ .Values.imagePullPolicy }}         
+          imagePullPolicy: {{ .Values.imagePullPolicy }}    
+          resources:
+            {{- toYaml .Values.backend.resources | nindent 12 }}     
           ports:
             - containerPort: 5000
           env:
