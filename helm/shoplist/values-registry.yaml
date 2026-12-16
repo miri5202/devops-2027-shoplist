@@ -1,0 +1,13 @@
+imagePullPolicy: IfNotPresent
+
+backend:
+  image:
+    repository: ghcr.io/miri5202/shoplist-backend
+
+stats:
+  image:
+    repository: ghcr.io/miri5202/shoplist-stats
+
+frontend:
+  image:
+    repository: ghcr.io/miri5202/shoplist-frontend
